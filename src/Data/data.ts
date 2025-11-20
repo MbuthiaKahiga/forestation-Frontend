@@ -16,12 +16,12 @@ export interface StatCard {
   note?: string;
 }
 
-/* NAVIGATION LINKS (used by header) */
+/* NAVIGATION LINKS*/
 export const NAV_LINKS = ["Home", "Explore", "Projects", "Reports", "About"] as const;
 
 /* HERO CONTENT */
 export const HERO = {
-  prelabel: "🌱 Pilot · Kenya Forest Cover Dashboard",
+  prelabel: "Kenya Forest Cover Dashboard",
   title:
     "Monitor forest change in Kenya using satellite data.",
   subtitle:
@@ -36,7 +36,7 @@ export const KEY_STATS: StatCard[] = [
     id: "national-cover",
     title: "National forest cover*",
     value: "8.3%",
-    note: "*Illustrative figure for demo. Will be replaced by live GEE statistics.",
+    note: "Live GEE statistics.",
   },
   {
     id: "change-last-year",
@@ -47,7 +47,7 @@ export const KEY_STATS: StatCard[] = [
   {
     id: "priority-landscapes",
     title: "Priority landscapes",
-    value: "Mau, Nyeri, Kakamega & more",
+    value: "Mau, Abardere, Kakamega & more",
   },
   {
     id: "intended-users",

@@ -1,10 +1,13 @@
 import React from "react";
+import { MapContainer, TileLayer } from "react-leaflet";
 
 const MapPreview: React.FC = () => {
+  const kenyaCenter: [number, number] = [0.0236, 37.9062];
+
   return (
-    // Gray-ish section wrapper to visually separate from the pure white hero
+    
     <section className="rounded-2xl border border-slate-200 bg-slate-100 p-4 md:p-6 space-y-4">
-      {/* Header row */}
+ 
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-semibold text-slate-900">
           Map preview
@@ -17,14 +20,20 @@ const MapPreview: React.FC = () => {
         </button>
       </div>
 
-      {/* Map container (this is where the real map will be mounted) */}
-      <div className="rounded-xl border border-dashed border-emerald-200 bg-white h-56 md:h-64 flex items-center justify-center">
-        <p className="text-xs md:text-sm text-slate-600 text-center max-w-sm">
-          Forest cover and deforestation map for Kenya will appear here.
-          In production, this panel will render Google Earth Engine tiles
-          or pre-generated map layers (e.g. via Leaflet or a GEE App)
-          showing county-level loss and trends.
-        </p>
+      {/* Map container */}
+      <div className="rounded-xl border border-dashed border-emerald-200 bg-white h-56 md:h-64 overflow-hidden">
+        <MapContainer
+          center={kenyaCenter}
+          zoom={6}
+          className="h-full w-full"
+          scrollWheelZoom={false}
+        >
+          {/* For now: OpenStreetMap. Later: your GEE tiles */}
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+        </MapContainer>
       </div>
     </section>
   );

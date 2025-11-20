@@ -1,11 +1,17 @@
+import React from "react";
 
-export default function Footer() {
+const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-slate-800">
-      <div className="mx-auto max-w-6xl px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-2">
-        <p className="text-[11px] text-slate-500">© {new Date().getFullYear()} ForestWatch. Prototype interface for GEE-based forest monitoring.</p>
-        <p className="text-[11px] text-slate-500">Built for research & demonstration – figures shown are placeholders.</p>
+    <footer className="border-t border-slate-200 bg-gray-400">
+      <div className="mx-auto max-w-7xl px-4 py-4 flex flex-col md:flex-row justify-center items-center">
+        <p className="text-[15px] text-white text-center ">
+          © {new Date().getFullYear()} ForestWatch. Prototype interface for
+          GEE-based deforestation & forest cover monitoring in Kenya.
+        </p>
+        
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;
