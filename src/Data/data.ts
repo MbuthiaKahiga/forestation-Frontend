@@ -17,7 +17,13 @@ export interface StatCard {
 }
 
 /* NAVIGATION LINKS*/
-export const NAV_LINKS = ["Home", "Explore", "Projects", "Reports", "About"] as const;
+export const NAV_LINKS = [
+  { label: "Home", path: "/" },
+  { label: "Explore", path: "/explore" },
+  { label: "Projects", path: "/projects" },
+  { label: "Reports", path: "/report" },
+  { label: "About", path: "/about" },
+] as const;
 
 /* HERO CONTENT */
 export const HERO = {

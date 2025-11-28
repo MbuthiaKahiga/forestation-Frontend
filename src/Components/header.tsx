@@ -1,34 +1,19 @@
 import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { NAV_LINKS } from "../Data/data";
-
-type NavLink = string;
-
-const linkToId = (link: NavLink): string =>
-  link.toLowerCase().replace(/\s+/g, "-");
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (target: string): void => {
-    const el = document.getElementById(target);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    setIsMenuOpen(false);
-  };
-
-  
   const headerClasses = `
     fixed top-0 inset-x-0 z-50
     transition-colors duration-300
@@ -45,7 +30,7 @@ const Header: React.FC = () => {
     <header className={headerClasses}>
       <div className="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-lg font-semibold">
             FW
           </div>
@@ -55,20 +40,27 @@ const Header: React.FC = () => {
               GEE-powered forest monitoring
             </p>
           </div>
-        </div>
+        </Link>
 
         {/* Desktop navigation */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-          {NAV_LINKS.map((link: NavLink) => (
-            <button
-              key={link}
-              type="button"
-              onClick={() => handleNavClick(linkToId(link))}
-              className="hover:text-emerald-600 transition-colors"
-            >
-              {link}
-            </button>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = location.pathname === link.path;
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={
+                  "transition-colors " +
+                  (isActive
+                    ? "text-emerald-700"
+                    : "hover:text-emerald-600")
+                }
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile menu button */}
@@ -78,10 +70,10 @@ const Header: React.FC = () => {
           onClick={() => setIsMenuOpen((open) => !open)}
           aria-label="Toggle navigation"
         >
-          <div className="space-y-1 hover:bg-emerald-200">
-            <span className="block h-0.5 w-4 rounded bg-slate-700" />
-            <span className="block h-0.5 w-4 rounded bg-slate-700" />
-            <span className="block h-0.5 w-4 rounded bg-slate-700" />
+          <div className="space-y-0.5">
+            <span className="block h-[2px] w-4 rounded bg-slate-700" />
+            <span className="block h-[2px] w-4 rounded bg-slate-700" />
+            <span className="block h-[2px] w-4 rounded bg-slate-700" />
           </div>
         </button>
       </div>
@@ -90,20 +82,27 @@ const Header: React.FC = () => {
       {isMenuOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur">
           <nav className="mx-auto max-w-7xl px-4 py-3 flex flex-col gap-2 text-sm font-medium text-slate-700">
-            {NAV_LINKS.map((link: NavLink) => (
-              <button
-                key={link}
-                type="button"
-                onClick={() => handleNavClick(linkToId(link))}
-                className="text-left py-1 hover:underline hover:text-emerald-600 transition-colors"
-              >
-                {link}
-              </button>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={
+                    "py-1 transition-colors " +
+                    (isActive
+                      ? "text-emerald-700"
+                      : "hover:text-emerald-600")
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       )}
-
     </header>
   );
 };
