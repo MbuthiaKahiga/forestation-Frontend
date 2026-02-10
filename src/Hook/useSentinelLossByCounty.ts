@@ -1,4 +1,3 @@
-// src/hooks/useSentinelLossByCounty.ts
 import { useEffect, useMemo, useState } from "react";
 
 export type SentinelRow = {
@@ -14,7 +13,7 @@ type HookResult = {
   loading: boolean;
   error: string | null;
   rows: SentinelRow[];
-  rowsByCounty: Map<string, SentinelRow[]>; // key: county (lowercase)
+  rowsByCounty: Map<string, SentinelRow[]>; 
 };
 
 function safeNumber(v: string | undefined): number {
@@ -22,7 +21,6 @@ function safeNumber(v: string | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-// Very simple CSV parser (works if there are no commas inside values)
 function parseSentinelCsv(text: string): SentinelRow[] {
   const lines = text.trim().split(/\r?\n/);
   if (lines.length < 2) return [];

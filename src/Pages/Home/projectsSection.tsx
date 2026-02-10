@@ -1,5 +1,6 @@
 import React from "react";
 import { FEATURED_PROJECTS } from "../../Data/data";
+import SectionHeader from "../../Components/sectionHeader";
 
 type Project = {
   id: string | number;
@@ -13,25 +14,18 @@ type Project = {
 const ProjectsSection: React.FC = () => {
   return (
     <section className="rounded-2xl border border-slate-200 bg-slate-100 p-4 md:p-6 space-y-4">
-      {/* Header row */}
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Highlighted restoration projects
-        </h2>
-        <button
-          type="button"
-          className="text-xs rounded-full border border-slate-300 px-3 py-1 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition-colors"
-        >
-          View all projects
-        </button>
-      </div>
+      <SectionHeader
+        title="Highlighted restoration projects"
+        subtitle="A curated snapshot of conservation and restoration responses across key landscapes."
+        actionLabel="View all projects"
+        actionHref="/projects"
+      />
 
-      {/* Project cards */}
       <div className="grid gap-4 md:grid-cols-3">
         {FEATURED_PROJECTS.map((project: Project) => {
           const statusClasses =
             project.status === "Completed"
-              ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:cursor-pointer"
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
               : project.status === "In Progress"
               ? "bg-amber-50 text-amber-700 border border-amber-200"
               : "bg-sky-50 text-sky-700 border border-sky-200";
@@ -39,15 +33,13 @@ const ProjectsSection: React.FC = () => {
           return (
             <article
               key={project.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 shadow-sm"
+              className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 shadow-sm hover:shadow-md transition-shadow"
             >
-              <h3 className="text-sm font-semibold text-slate-900">
-                {project.name}
-              </h3>
+              <h3 className="text-sm font-semibold text-slate-900">{project.name}</h3>
               <p className="text-xs text-slate-500">{project.region}</p>
+
               <p className="text-xs text-slate-600">
-                Approx.{" "}
-                <span className="font-semibold">{project.hectares} hectares</span>
+                Approx. <span className="font-semibold">{project.hectares} hectares</span>
               </p>
 
               <span
@@ -57,14 +49,16 @@ const ProjectsSection: React.FC = () => {
               </span>
 
               {project.description && (
-                <p className="text-[11px] text-slate-600">
-                  {project.description}
-                </p>
+                <p className="text-[11px] text-slate-600">{project.description}</p>
               )}
             </article>
           );
         })}
       </div>
+
+      <p className="text-[11px] text-slate-500">
+        Note: Project listings are curated from public sources and partner documentation. Scale estimates are indicative.
+      </p>
     </section>
   );
 };

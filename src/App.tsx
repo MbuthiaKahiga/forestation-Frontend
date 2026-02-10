@@ -5,6 +5,7 @@ import Header from "./Components/header";
 import Footer from "./Components/footer";
 import ReportsPage from "./Pages/Reports/report";
 import ProjectsPage from "./Pages/Project/ProjectsPage";
+import AboutPage from './Pages/About/about';
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<Home/>} />
         <Route path="/report" element={<ReportsPage/>} />
         <Route path="/projects" element={<ProjectsPage/>} />
+        <Route path="/about" element={<AboutPage/>} />
       </Routes>
       <Footer />
     </Router>

@@ -31,7 +31,7 @@ export const HERO = {
   title:
     "Monitor forest change in Kenya using satellite data.",
   subtitle:
-    "ForestWatch turns Google Earth Engine analysis into clear, public insights—showing forest cover, loss and restoration projects across key landscapes.",
+    "ForestWatch turns Google Earth Engine analysis into clear, public insights showing forest cover, loss and restoration projects across Kenya.",
   ctaPrimary: "Explore live map",
   ctaSecondary: "View projects",
 };

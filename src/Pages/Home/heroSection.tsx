@@ -1,5 +1,6 @@
 import React from "react";
 import { HERO, KEY_STATS } from "../../Data/data";
+import StatCard from "../../Components/statCard";
 
 type KeyStat = {
   id: string | number;
@@ -11,7 +12,6 @@ type KeyStat = {
 const HeroSection: React.FC = () => {
   return (
     <section className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)] items-start">
-     
       <div className="space-y-6">
         <span className="hidden md:inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
           {HERO.prelabel}
@@ -28,33 +28,29 @@ const HeroSection: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <button className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-500 transition-colors">
+          <a
+            href="/explore"
+            className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-500 transition-colors"
+          >
             {HERO.ctaPrimary}
-          </button>
-          <button className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+          </a>
+
+          <a
+            href="/projects"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          >
             {HERO.ctaSecondary}
-          </button>
+          </a>
         </div>
+
         <p className="text-[11px] text-slate-500 max-w-md">
-          Map layers, statistics and downloadable
-          reports are powered by Google Earth Engine and satellite imagery.
+          Map layers, statistics and downloadable reports are powered by Google Earth Engine and satellite imagery.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {KEY_STATS.map((s: KeyStat) => (
-          <div
-            key={s.id}
-            className="rounded-2xl border border-slate-200 bg-white shadow-sm p-4"
-          >
-            <p className="text-xs text-slate-500 mb-1">{s.title}</p>
-            <p className="text-3xl font-semibold text-emerald-600">
-              {s.value}
-            </p>
-            {s.note && (
-              <p className="mt-2 text-[11px] text-slate-500">{s.note}</p>
-            )}
-          </div>
+          <StatCard key={s.id} title={s.title} value={s.value} note={s.note} />
         ))}
       </div>
     </section>
