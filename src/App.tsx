@@ -6,6 +6,7 @@ import Footer from "./Components/footer";
 import ReportsPage from "./Pages/Reports/reportsPage";
 import ProjectsPage from "./Pages/Project/ProjectsPage";
 import AboutPage from './Pages/About/about';
+import ForestLossVis from './Pages/Maps/forestLossVis';
 
 import { Toaster } from "react-hot-toast";
 
@@ -20,6 +21,7 @@ function App() {
         <Route path="/report" element={<ReportsPage/>} />
         <Route path="/projects" element={<ProjectsPage/>} />
         <Route path="/about" element={<AboutPage/>} />
+        <Route path="/explore" element={<ForestLossVis />} />
       </Routes>
       <Footer />
     </Router>
