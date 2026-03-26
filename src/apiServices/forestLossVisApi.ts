@@ -1,4 +1,4 @@
-import { apiGet, API_BASE } from "./api";
+import { API_BASE } from "./api";
 
 type Mode = "ha" | "pct";
 
@@ -14,7 +14,7 @@ function qs(params: Record<string, any>) {
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
 
-  const contentType = res.headers.get("content-type") || "";
+  const contentType = res.headers.get("content-type") || "";                                                                                                                                                                                                                                      
   const raw = await res.text();
 
   if (!contentType.includes("application/json")) {
@@ -37,13 +37,13 @@ async function getJson<T>(url: string): Promise<T> {
   }
 
   if (!data?.ok) {
-    throw new Error(data?.message || "Request failed");
+    throw new Error(data?.message || "Request failed");               
   }
 
   return data as T;
 }
 
-export const forestLossVisApi = {
+export const                                                                                                                                                                                                                                                                  forestLossVisApi = {
   years: () =>
     getJson<{ ok: boolean; years: number[] }>(`${API_BASE}/api/forest_loss/years`),
 
@@ -58,4 +58,17 @@ export const forestLossVisApi = {
 
   top: (p: { source?: string; threshold: number; startYear: number; endYear: number; limit?: number; mode: Mode }) =>
     getJson<any>(`${API_BASE}/api/forest_loss/top?${qs(p)}`),
+
+  areas: (p: { threshold: number }) =>
+    getJson<any>(`${API_BASE}/api/forest_loss/areas?${qs(p)}`),
+
+  barSeries: (p: {
+    source?: string;
+    threshold: number;
+    startYear: number;
+    endYear: number;
+    scope: "county" | "region";
+    county_code?: number | null;
+    region_id?: number | null;
+  }) => getJson<any>(`${API_BASE}/api/forest_loss/bar-series?${qs(p)}`),
 };

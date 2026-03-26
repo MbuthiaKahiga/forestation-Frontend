@@ -12,7 +12,7 @@ export type CountyGeoJSON = GeoJSON.FeatureCollection<
 
 export type ForestLossMapRow = {
   county_code: number;
-  county: string;
+  county_name: string;
   loss_ha: number;
   baseline_ha: number;
   loss_pct: number;

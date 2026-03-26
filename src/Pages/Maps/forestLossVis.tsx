@@ -3,6 +3,7 @@ import type { CountyGeoJSON } from "../../types/geo";
 import KenyaForestLossMap from "../../Components/Maps/kenyaForestLossMap";
 import LossTimeseriesChart from "../../Components/Charts/lossTimeseriesChart";
 import TopCountiesBar from "../../Components/Charts/topCountiesBar";
+import AreaLossPeriodSection from "../../Components/Charts/areaLossPeriodSection";
 import { useForestLossVis } from "../../Hook/useForestLossVis";
 
 export default function ForestLossVis() {
@@ -27,13 +28,19 @@ export default function ForestLossVis() {
   useEffect(() => {
     fetch("/data/kenya_counties.geojson")
       .then((r) => r.json())
-      .then((j) => setGeojson(j))
+      .then((j) => {
+        setGeojson(j);
+        console.log("First county properties:", j?.features?.[0]?.properties);
+      })
       .catch(console.error);
-      console.log("selectedCounty", selectedCounty);
+  }, []);
+
+  useEffect(() => {
+    console.log("selectedCounty", selectedCounty);
   }, [selectedCounty]);
 
   return (
-    <div style={{ padding: 16, display: "grid", gap: 16 }}>
+    <div style={{ padding: 16, display: "grid", gap: 16, maxWidth: "100%", overflowX: "hidden" }}>
       <h2>Forest Loss Visualisation (Hansen)</h2>
 
       {/* Filters */}
@@ -59,7 +66,7 @@ export default function ForestLossVis() {
 
         <label>
           Mode:
-          <select value={mode} onChange={(e) => setMode(e.target.value as any)}>
+          <select value={mode} onChange={(e) => setMode(e.target.value as "ha" | "pct")}>
             <option value="pct">Loss %</option>
             <option value="ha">Loss ha</option>
           </select>
@@ -84,6 +91,7 @@ export default function ForestLossVis() {
         geojson={geojson}
         rows={mapRows}
         mode={mode}
+        selectedCountyCode={selectedCounty?.county_code ?? null}
         onSelectCounty={setSelectedCounty}
       />
 
@@ -100,13 +108,21 @@ export default function ForestLossVis() {
         </div>
       </div>
 
-      <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 12 }}>
+      {/* New section below charts */}
+      <AreaLossPeriodSection
+        threshold={threshold}
+        mode={mode}
+        minYear={2001}
+        maxYear={2024}
+      />
+
+      {/* <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 12 }}>
         <h3>
           County Timeseries:{" "}
           {selectedCounty?.county_name ? selectedCounty.county_name : "Click a county on the map"}
         </h3>
         <LossTimeseriesChart data={countySeries} mode={mode} />
-      </div>
+      </div> */}
     </div>
   );
 }
