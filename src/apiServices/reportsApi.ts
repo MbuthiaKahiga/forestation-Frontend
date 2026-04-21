@@ -5,6 +5,7 @@ import type {
   YearsResponse,
   SummaryResponse,
   BreakdownResponse,
+  ReportAccuracyResponse,
 } from "../Pages/Reports/types";
 
 export const ReportsApi = {
@@ -26,6 +27,19 @@ export const ReportsApi = {
     endYear?: number;
   }) =>
     apiGet<BreakdownResponse>("/api/reports/breakdown", params),
+
+  accuracy: (params: {
+    source: ReportSource;
+    level: ReportLevel;
+    startYear: number;
+    endYear: number;
+  }) =>
+    apiGet<ReportAccuracyResponse>("/api/classification/metrics", {
+      source: params.source,
+      level: params.level,
+      from: params.startYear,
+      to: params.endYear,
+    }),
 
   downloadUrl: (params: {
     source: ReportSource;

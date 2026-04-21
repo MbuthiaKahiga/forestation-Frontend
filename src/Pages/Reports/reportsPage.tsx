@@ -3,13 +3,17 @@ import ReportFilters from "./Components/reportFilters";
 import ReportKpis from "./Components/reportKpis";
 import ReportTable from "./Components/reportTable";
 import ReportDownloads from "./Components/reportDownloads";
+import ReportAccuracy from "./Components/reportAccuracy";
 import { useReportYears } from "./Hooks/useReportYears";
 import { useReportSummary } from "./Hooks/useReportSummary";
 import { useReportBreakdown } from "./Hooks/useReportBreakdown";
+import { useReportAccuracy } from "./Hooks/useReportAccuracy";
 import type { ReportLevel, ReportSource } from "./types";
 
 import toast from "react-hot-toast";
 import { enforceSourceRules } from "./Utils/enforceSourceRules";
+
+
 
 export default function ReportsPage() {
   const [draft, setDraft] = useState<{
@@ -33,7 +37,6 @@ export default function ReportsPage() {
     return [...list].sort((a, b) => a - b);
   }, [yearsQuery.data]);
 
-  //  when years load, clamp draft/applied into valid range
   useEffect(() => {
     if (!years.length) return;
 
@@ -58,7 +61,14 @@ export default function ReportsPage() {
   const breakdown = useReportBreakdown({
     source: applied.source,
     level: applied.level,
-    year: applied.endYear, // single-year breakdown
+    year: applied.endYear,
+  });
+
+  const accuracy = useReportAccuracy({
+    source: applied.source,
+    level: applied.level,
+    startYear: applied.startYear,
+    endYear: applied.endYear,
   });
 
   const downloadParams =
@@ -78,7 +88,7 @@ export default function ReportsPage() {
           <div>
             <h1 className="text-3xl font-bold text-slate-900">Reports</h1>
             <p className="text-slate-600 mt-1">
-              Generate deforestation summaries and breakdowns by year range.
+              Generate deforestation summaries, breakdowns, and model accuracy insights by year range.
             </p>
           </div>
 
@@ -115,8 +125,10 @@ export default function ReportsPage() {
             </div>
           )}
 
+          
+
           <ReportDownloads
-            disabled={summary.loading || breakdown.loading}
+            disabled={summary.loading || breakdown.loading || accuracy.loading}
             params={downloadParams as any}
           />
 
@@ -127,6 +139,12 @@ export default function ReportsPage() {
           ) : (
             <ReportTable rows={breakdown.data?.rows ?? []} />
           )}
+
+          <ReportAccuracy
+            data={accuracy.data}
+            loading={accuracy.loading}
+            error={accuracy.error}
+          />
         </div>
       </main>
     </div>
