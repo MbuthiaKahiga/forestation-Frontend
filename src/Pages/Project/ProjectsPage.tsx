@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { FEATURED_PROJECTS } from "../../Data/projectData";
 import ProjectCard from "../../Components/projectCard";
 import { useSentinelLossByCounty } from "../../Hook/useSentinelLossByCounty";
@@ -70,6 +71,52 @@ const ProjectsPage: React.FC = () => {
                 />
               );
             })}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm md:p-8">
+          <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+            <div>
+              <div className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                Regional restoration measures
+              </div>
+
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900">
+                Explore region-specific actions to reduce deforestation
+              </h2>
+
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+                View unique restoration projects and practical deforestation
+                reduction measures for Kenya’s major regions, including Central,
+                Coast, Eastern, North Eastern, Nyanza, Rift Valley, and Western
+                Kenya.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  "7 regions",
+                  "Restoration projects",
+                  "Reduction measures",
+                  "Priority counties",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex md:justify-end">
+              <Link
+                to="/projects/regional-measures"
+                className="inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+              >
+                Explore regional measures →
+              </Link>
+            </div>
           </div>
         </section>
 
