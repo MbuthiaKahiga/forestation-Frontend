@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import  { useEffect, useMemo, useRef } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -49,66 +49,66 @@ function FitBounds({ geojson }: { geojson: CountyGeoJSON | null }) {
   return null;
 }
 
-function LegendControl({ mode }: { mode: "ha" | "pct" }) {
-  const map = useMap();
+// function LegendControl({ mode }: { mode: "ha" | "pct" }) {
+//   const map = useMap();
 
-  useEffect(() => {
-    const legend = new L.Control({ position: "bottomright" });
+//   useEffect(() => {
+//     const legend = new L.Control({ position: "bottomright" });
 
-    legend.onAdd = () => {
-      const div = L.DomUtil.create("div");
-      div.style.background = "white";
-      div.style.padding = "10px 12px";
-      div.style.borderRadius = "12px";
-      div.style.boxShadow = "0 2px 10px rgba(0,0,0,0.12)";
-      div.style.fontSize = "12px";
-      div.style.lineHeight = "18px";
-      div.style.minWidth = "155px";
+//     legend.onAdd = () => {
+//       const div = L.DomUtil.create("div");
+//       div.style.background = "white";
+//       div.style.padding = "10px 12px";
+//       div.style.borderRadius = "12px";
+//       div.style.boxShadow = "0 2px 10px rgba(0,0,0,0.12)";
+//       div.style.fontSize = "12px";
+//       div.style.lineHeight = "18px";
+//       div.style.minWidth = "155px";
 
-      const grades =
-        mode === "ha"
-          ? [0, 100, 1000, 5000, 10000, 50000]
-          : [0, 0.1, 0.5, 1, 2, 5];
+//       const grades =
+//         mode === "ha"
+//           ? [0, 100, 1000, 5000, 10000, 50000]
+//           : [0, 0.1, 0.5, 1, 2, 5];
 
-      div.innerHTML = `
-        <div style="font-weight:700; margin-bottom:8px;">
-          ${mode === "ha" ? "Loss (ha)" : "Loss (%)"}
-        </div>
-      `;
+//       div.innerHTML = `
+//         <div style="font-weight:700; margin-bottom:8px;">
+//           ${mode === "ha" ? "Loss (ha)" : "Loss (%)"}
+//         </div>
+//       `;
 
-      for (let i = 0; i < grades.length; i += 1) {
-        const from = grades[i];
-        const to = grades[i + 1];
+//       for (let i = 0; i < grades.length; i += 1) {
+//         const from = grades[i];
+//         const to = grades[i + 1];
 
-        div.innerHTML += `
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span style="
-              width:14px;
-              height:14px;
-              display:inline-block;
-              border-radius:4px;
-              border:1px solid #cbd5e1;
-              background:${getColor(from + 0.0001, mode)};
-            "></span>
-            <span>
-              ${from}${to !== undefined ? ` – ${to}` : "+"}${mode === "ha" ? " ha" : "%"}
-            </span>
-          </div>
-        `;
-      }
+//         div.innerHTML += `
+//           <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+//             <span style="
+//               width:14px;
+//               height:14px;
+//               display:inline-block;
+//               border-radius:4px;
+//               border:1px solid #cbd5e1;
+//               background:${getColor(from + 0.0001, mode)};
+//             "></span>
+//             <span>
+//               ${from}${to !== undefined ? ` – ${to}` : "+"}${mode === "ha" ? " ha" : "%"}
+//             </span>
+//           </div>
+//         `;
+//       }
 
-      return div;
-    };
+//       return div;
+//     };
 
-    legend.addTo(map);
+//     legend.addTo(map);
 
-    return () => {
-      legend.remove();
-    };
-  }, [map, mode]);
+//     return () => {
+//       legend.remove();
+//     };
+//   }, [map, mode]);
 
-  return null;
-}
+//   return null;
+// }
 
 export default function KenyaForestLossMap({
   geojson,
@@ -330,7 +330,7 @@ export default function KenyaForestLossMap({
         />
 
         <FitBounds geojson={geojson} />
-        <LegendControl mode={mode} />
+        {/* <LegendControl mode={mode} /> */}
 
         {geojson && (
           <GeoJSON
